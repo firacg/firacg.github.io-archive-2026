@@ -60,63 +60,63 @@ const heroSocials = [
 const socialPosts = [
   {
     title: "Throne: Kingdom at War",
-    href: "https://www.artstation.com/artwork/41omxl",
     src: "/portfolio/artstation/01.webp",
+    full: "/portfolio/plarium/01.webp",
   },
   {
     title: "Throne: Kingdom at War",
-    href: "https://www.artstation.com/artwork/o0X3RO",
     src: "/portfolio/artstation/02.webp",
+    full: "/portfolio/plarium/02.webp",
   },
   {
     title: "Throne: Kingdom at War",
-    href: "https://www.artstation.com/artwork/xdA1yW",
     src: "/portfolio/artstation/03.webp",
+    full: "/portfolio/plarium/03.webp",
   },
   {
     title: "Throne: Kingdom at War",
-    href: "https://www.artstation.com/artwork/Y8LwZw",
     src: "/portfolio/artstation/04.webp",
+    full: "/portfolio/plarium/04.webp",
   },
   {
     title: "Ingame Illustrations — Throne: Kingdom at War",
-    href: "https://www.artstation.com/artwork/DYk0Wo",
     src: "/portfolio/artstation/05.webp",
+    full: "/portfolio/plarium/05.webp",
   },
   {
     title: "Throne: Kingdom at War",
-    href: "https://www.artstation.com/artwork/lE1B5G",
     src: "/portfolio/artstation/06.webp",
+    full: "/portfolio/plarium/06.webp",
   },
   {
     title: "Throne: Kingdom at War",
-    href: "https://www.artstation.com/artwork/lE1Bba",
     src: "/portfolio/artstation/07.webp",
+    full: "/portfolio/plarium/07.webp",
   },
   {
     title: "Vikings: War of Clans",
-    href: "https://www.artstation.com/artwork/gRYk8L",
     src: "/portfolio/artstation/08.webp",
+    full: "/portfolio/plarium/08.webp",
   },
   {
     title: "Throne: Kingdom at War",
-    href: "https://www.artstation.com/artwork/La5oWR",
     src: "/portfolio/artstation/09.webp",
+    full: "/portfolio/plarium/09.webp",
   },
   {
     title: "Throne: Kingdom at War",
-    href: "https://www.artstation.com/artwork/O3qLke",
     src: "/portfolio/artstation/10.webp",
+    full: "/portfolio/plarium/10.webp",
   },
   {
     title: "Easter Illustration",
-    href: "https://www.artstation.com/artwork/L4nQa5",
     src: "/portfolio/artstation/11.webp",
+    full: "/portfolio/plarium/11.webp",
   },
   {
     title: "Vikings: War of Clans",
-    href: "https://www.artstation.com/artwork/lGgJxo",
     src: "/portfolio/artstation/12.webp",
+    full: "/portfolio/plarium/12.webp",
   },
 ];
 
@@ -588,25 +588,29 @@ const PortfolioShowcase = ({
       <section className="social-wall section-pad" id="plarium">
         <Reveal className="section-intro horizontal">
           <div>
-            <p className="eyebrow">Game art / selected posts</p>
+            <p className="eyebrow">Game art / selected works</p>
             <h2>GAMETEQ & beyond</h2>
           </div>
           <p>
-            Open the original posts to see current reactions, comments and full-resolution details.
+            Select an artwork to see it at full size without leaving the portfolio.
           </p>
         </Reveal>
         <div className="social-grid">
           {socialPosts.map((post) => (
             <a
               className="social-card reveal"
-              href={post.href}
-              target="_blank"
-              rel="noreferrer"
-              key={post.href}
+              href={post.full}
+              aria-haspopup="dialog"
+              key={post.src}
+              onClick={(event) => {
+                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                event.preventDefault();
+                setSelectedArtwork({ src: post.full, alt: post.title, title: post.title });
+              }}
             >
               <PortfolioImage src={post.src} alt={`${post.title} preview`} />
               <div>
-                <span>ArtStation</span>
+                <span>View artwork</span>
                 <h3>{post.title}</h3>
                 <ArrowUpRight />
               </div>
