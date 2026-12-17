@@ -18,8 +18,6 @@ card(data.extras[1],data.extras[1].title,'480 / 854','case.html?project=study-1'
 card(data.extras[0],data.extras[0].title,'16 / 9','case.html?project=study-0')+
 card(a.video,a.title,'16 / 9','case.html?project=white-haired-warrior');
 document.getElementById('project-grid').insertAdjacentHTML('afterend','<div class="spotify-feature">'+card({src:'assets/spotify-final.mp4',poster:'assets/spotify-final.jpg'},'Spotify — Pause','16 / 9','case.html?project=spotify-pause')+'</div>');
-const ratios=['16 / 9','480 / 854','16 / 9','16 / 9','3 / 4','1 / 1'];
-document.getElementById('experiment-grid').innerHTML=data.extras.map((x,i)=>i<2?'':card(x,x.title,ratios[i],'case.html?project=study-'+i,'experiment')).join('');
 document.querySelectorAll('video').forEach(v=>v.addEventListener('play',()=>document.querySelectorAll('video').forEach(other=>{if(other!==v)other.pause()})));
 return}
 const id=new URLSearchParams(location.search).get('project'),p=data.projects.find(x=>x.id===id);
